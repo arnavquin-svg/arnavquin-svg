@@ -1,4 +1,4 @@
-name: Bull run
+name: Embers
 
 on:
   schedule:
@@ -6,25 +6,25 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - scripts/bull_run.py
-      - .github/workflows/bull-run.yml
+      - scripts/embers.py
+      - .github/workflows/embers.yml
 
 permissions:
   contents: write
 
 jobs:
-  stampede:
+  burn:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/bull_run.py
+      - run: python3 scripts/embers.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if the graph changed
         run: |
-          git diff --quiet assets/bull-run.svg && exit 0
+          git diff --quiet assets/embers.svg && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Bull ran again" assets/bull-run.svg
+          git commit -m "Still burning" assets/embers.svg
           git push
