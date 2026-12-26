@@ -1,0 +1,30 @@
+name: Embers
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/embers.py
+      - .github/workflows/embers.yml
+
+permissions:
+  contents: write
+
+jobs:
+  burn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/embers.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if the graph changed
+        run: |
+          git diff --quiet assets/embers.svg && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Still burning" assets/embers.svg
+          git push
